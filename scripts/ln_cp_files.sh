@@ -25,6 +25,15 @@ if [ -f "$dotfiles_dir/.mytheme.omp.json" ]; then
   ln -snf "$dotfiles_dir/.mytheme.omp.json" "$HOME/.mytheme.omp.json"
 fi
 
+if [ -f "$dotfiles_dir/.tmux.conf" ]; then
+  ln -snf "$dotfiles_dir/.tmux.conf" "$HOME/.tmux.conf"
+fi
+
+if [ -d "$dotfiles_dir/nvim" ]; then
+  mkdir -p "$HOME/.config"
+  ln -snf "$dotfiles_dir/nvim" "$HOME/.config/nvim"
+fi
+
 if [ -f "$dotfiles_dir/tmux-sessionizer" ]; then
   mkdir -p "$HOME/.local/bin"
   cp -f "$dotfiles_dir/tmux-sessionizer" "$HOME/.local/bin/tmux-sessionizer"
@@ -41,9 +50,9 @@ if [ -f "$dotfiles_dir/tmux-sessionizer.conf" ]; then
   ln -snf "$dotfiles_dir/tmux-sessionizer.conf" "$HOME/.config/tmux-sessionizer/tmux-sessionizer.conf"
 fi
 
-if [ -f "$dotfiles_dir/ghostty" ]; then
-  mkdir -p "$HOME/.config/ghostty"
-  ln -snf "$dotfiles_dir/ghostty.config" "$HOME/.config/ghostty/config"
+if [ -f "$dotfiles_dir/ghostty.config" ]; then
+  mkdir -p "$HOME/Library/Application Support/com.mitchellh.ghostty"
+  cp -f "$dotfiles_dir/ghostty.config" "$HOME/Library/Application Support/com.mitchellh.ghostty/config"
 fi
 
 if [ -f "$dotfiles_dir/.aerospace.toml" ]; then

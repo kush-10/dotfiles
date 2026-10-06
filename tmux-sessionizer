@@ -163,17 +163,16 @@ create_default_layout() {
     local session="$1"
     local dir="$2"
 
-    # Window 1: nvim (rename the first/default window)
-    tmux rename-window -t "${session}:1" "nvim"
-    tmux send-keys -t "${session}:1" "nvim ." C-m
+    # Window 1: terminal (the first/default window is already rooted in dir)
+    tmux rename-window -t "${session}:1" "term"
 
-    # Window 2: terminal
-    tmux new-window -t "${session}" -n "term" -c "${dir}"
+    # Window 2: nvim
+    tmux new-window -t "${session}" -n "nvim" -c "${dir}" "nvim ."
 
     # Window 3: opencode ai
     tmux new-window -t "${session}" -n "opencode" -c "${dir}" "opencode ."
     
-    # Focus back to nvim window
+    # Focus back to terminal window
     tmux select-window -t "${session}:1"
 }
 
