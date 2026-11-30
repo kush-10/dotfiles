@@ -19,6 +19,20 @@
 - `scripts/ln_cp_files.sh`: Symlink dotfiles and copy app configs/scripts into place.
 - `scripts/install_zsh_tools.sh`: Install Oh My Zsh, zsh-autosuggestions, fzf, and oh-my-posh.
 
+## Tmux
+
+Press `Ctrl-a`, then `Shift-s` for tmux's built-in session/window chooser.
+Press `Ctrl-s` for SessionX fuzzy session search (no prefix).
+Press `Ctrl-a`, then `r` to reload the config.
+
+SessionX requires `fzf` >= 0.53 and `bat`. Install TPM once:
+
+```sh
+git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+```
+
+Reload the config, then press `Ctrl-a`, then `Shift-i` to install plugins.
+
 ## MacOS Apps:
 
 - _Ghostty.app_ - Terminal

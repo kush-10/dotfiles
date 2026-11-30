@@ -142,7 +142,6 @@ elif command -v fzf >/dev/null 2>&1; then
   fi
 fi
 
-
 # Docker Desktop completions
 if [ -d "$HOME/.docker/completions" ]; then
   fpath=($HOME/.docker/completions $fpath)
