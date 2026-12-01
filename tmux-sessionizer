@@ -143,7 +143,8 @@ switch_to() {
 }
 
 has_session() {
-    tmux list-sessions | grep -q "^$1:"
+    # "=" forces an exact name match; plain names match by prefix/pattern.
+    tmux has-session -t "=$1" 2>/dev/null
 }
 
 hydrate() {
@@ -164,26 +165,24 @@ create_default_layout() {
     local dir="$2"
 
     # Window 1: terminal (the first/default window is already rooted in dir)
-    tmux rename-window -t "${session}:1" "term"
+    tmux rename-window -t "=${session}:^" "term"
 
     # Window 2: nvim
-    tmux new-window -t "${session}" -n "nvim" -c "${dir}" "nvim ."
+    tmux new-window -t "=${session}:" -n "nvim" -c "${dir}" "nvim ."
 
     # Window 3: opencode ai
-    tmux new-window -t "${session}" -n "opencode" -c "${dir}" "opencode ."
-    
+    tmux new-window -t "=${session}:" -n "opencode" -c "${dir}" "opencode ."
+
     # Focus back to terminal window
-    tmux select-window -t "${session}:1"
+    tmux select-window -t "=${session}:^"
 }
 
 
 is_tmux_running() {
-    tmux_running=$(pgrep tmux)
-
-    if [[ -z $TMUX ]] && [[ -z $tmux_running ]]; then
-        return 1
-    fi
-    return 0
+    # Ask the server on our own socket. pgrep matched any process with
+    # "tmux" in its name, including servers on other sockets or dying ones.
+    [[ -n $TMUX ]] && return 0
+    tmux list-sessions &>/dev/null
 }
 
 init_pane_cache() {
@@ -252,6 +251,8 @@ find_dirs() {
     # if the path ends with :number, it will search for directories with a max depth of number ;)
     # if there is no number, it will search for directories with a max depth defined by TS_MAX_DEPTH or 1 if not set
     for entry in "${TS_SEARCH_PATHS[@]}"; do
+        # Reset per entry so one path's :depth suffix does not leak into the next
+        depth=""
         # Check if entry as :number as suffix then adapt the maxdepth parameter
         if [[ "$entry" =~ ^([^:]+):([0-9]+)$ ]]; then
             path="${BASH_REMATCH[1]}"
@@ -349,15 +350,10 @@ fi
 
 selected_name=$(basename "$selected" | tr . _)
 
-if ! is_tmux_running; then
-    tmux new-session -ds "$selected_name" -c "$selected"
-    create_default_layout "$selected_name" "$selected"
-    hydrate "$selected_name" "$selected"
-fi
-
 if ! has_session "$selected_name"; then
-    tmux new-session -ds "$selected_name" -c "$selected"
+    # new-session also starts the server when none is running
+    tmux new-session -ds "$selected_name" -c "$selected" || exit 1
     create_default_layout "$selected_name" "$selected"
     hydrate "$selected_name" "$selected"
 fi
-switch_to "$selected_name"
+switch_to "=$selected_name"
