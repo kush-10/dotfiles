@@ -1,0 +1,21 @@
+#!/bin/sh
+# Print the ssh target running in a tmux pane's terminal, e.g. "@kushs-server",
+# or "@kushs-server ●" when the remote command launches opencode.
+# Local only: reads the process table and makes no network connection.
+# Usage: tmux-ssh-host <pane_tty>
+tty=$(basename "$1")
+ps -o args= -t "$tty" | awk '
+$1 ~ /(^|\/)ssh$/ {
+  host = ""
+  for (i = 2; i <= NF; i++) {
+    if ($i ~ /^-[bcDEFIiJLlmOopQRSWw]$/) { i++; continue }  # options taking a value
+    if ($i ~ /^-/) continue
+    host = $i
+    break
+  }
+  rest = ""
+  for (j = i + 1; j <= NF; j++) rest = rest " " $j
+  if (host == "") exit
+  print "@" host (rest ~ /(exec|;|&&) +"?[^ "]*opencode"?( |$)/ ? " ●" : "")
+  exit
+}'

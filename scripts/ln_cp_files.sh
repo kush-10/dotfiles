@@ -40,6 +40,12 @@ if [ -f "$dotfiles_dir/tmux-sessionizer" ]; then
   chmod +x "$HOME/.local/bin/tmux-sessionizer"
 fi
 
+if [ -f "$dotfiles_dir/tmux-ssh-host" ]; then
+  mkdir -p "$HOME/.local/bin"
+  cp -f "$dotfiles_dir/tmux-ssh-host" "$HOME/.local/bin/tmux-ssh-host"
+  chmod +x "$HOME/.local/bin/tmux-ssh-host"
+fi
+
 if [ -f "$dotfiles_dir/karabiner.json" ]; then
   mkdir -p "$HOME/.config/karabiner/assets/complex_modifications/"
   ln -snf "$dotfiles_dir/karabiner.json" "$HOME/.config/karabiner/assets/complex_modifications/karabiner.json"

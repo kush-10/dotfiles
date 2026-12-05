@@ -12,6 +12,7 @@
 - `nvim/`: Neovim configuration.
 - `tmux-sessionizer`: tmux sessionizer script (copied to `~/.local/bin`) [Orginal File](https://github.com/ThePrimeagen/tmux-sessionizer).
 - `tmux-sessionizer.conf`: tmux sessionizer config (symlinked to `~/.config/tmux-sessionizer/`).
+- `tmux-ssh-host`: prints the ssh target of a tmux pane for the status bar (copied to `~/.local/bin`).
 - `karabiner.json`: Karabiner-Elements complex modifications JSON (includes UK layout fixes).
 
 ## Scripts:
@@ -24,6 +25,7 @@
 Press `Ctrl-a`, then `Shift-s` for tmux's built-in session/window chooser.
 Press `Ctrl-s` for SessionX fuzzy session search (no prefix).
 Press `Ctrl-a`, then `r` to reload the config.
+Press `Ctrl-a`, then `Shift-o` to check whether opencode runs on `kushs-server` (needs the SSH connection).
 
 SessionX requires `fzf` >= 0.53 and `bat`. Install TPM once:
 
